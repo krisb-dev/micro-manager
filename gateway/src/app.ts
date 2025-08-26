@@ -4,6 +4,9 @@ import helmet from "helmet";
 import { ErrorHandler } from "./utils/errorHandler/errorHandler.middleware";
 import dotenv from "dotenv";
 
+// Routes
+import { projectsRouter } from "./api/projects/projects.routes";
+
 class App {
   private readonly app: Application;
   private readonly port: number;
@@ -35,6 +38,8 @@ class App {
         .status(200)
         .json({ status: "OK", timestamp: new Date().toISOString() });
     });
+
+    this.app.use("/api/v1/projects", projectsRouter.getRouter());
   };
 
   private initErrorHandling = () => {
