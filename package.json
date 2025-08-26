@@ -1,0 +1,58 @@
+{
+  "name": "micromanager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Task management platform with microservices",
+  "author": "Kris B",
+  "license": "MIT",
+  "workspaces": [
+    "gateway",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n \"gateway,auth,projects,tasks,files,notifications\" -c \"blue,green,yellow,magenta,cyan,red\" npm:dev:*",
+    "dev:gateway": "npm run dev --workspace=gateway",
+    "dev:auth": "npm run dev --workspace=services/auth",
+    "dev:projects": "npm run dev --workspace=services/projects",
+    "dev:tasks": "npm run dev --workspace=services/tasks",
+    "dev:files": "npm run dev --workspace=services/files",
+    "dev:notifications": "npm run dev --workspace=services/notifications",
+    "build": "npm run build --workspaces",
+    "build:gateway": "npm run build --workspace=gateway",
+    "build:services": "npm run build --workspace=services/auth --workspace=services/projects --workspace=services/tasks --workspace=services/files --workspace=services/notifications",
+    "test": "npm run test --workspaces",
+    "test:unit": "npm run test:unit --workspaces",
+    "test:integration": "npm run test:integration --workspaces",
+    "lint": "npm run lint --workspaces",
+    "lint:fix": "npm run lint:fix --workspaces",
+    "type-check": "npm run type-check --workspaces",
+    "clean": "npm run clean --workspaces && rm -rf node_modules",
+    "fresh": "npm run clean && npm install",
+    "db:generate": "npm run generate --workspace=@micromanager/database",
+    "db:migrate": "npm run migrate --workspace=@micromanager/database",
+    "db:migrate:reset": "npm run migrate:reset --workspace=@micromanager/database",
+    "db:studio": "npm run studio --workspace=@micromanager/database",
+    "db:seed": "npm run seed --workspace=@micromanager/database",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "setup": "npm install && npm run db:generate && npm run db:migrate && npm run db:seed"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "concurrently": "^8.2.0",
+    "typescript": "^5.0.0",
+    "tsx": "^4.0.0",
+    "nodemon": "^3.0.0",
+    "rimraf": "^5.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

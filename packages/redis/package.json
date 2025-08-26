@@ -1,0 +1,22 @@
+{
+  "name": "@micromanager/redis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared Redis client and utilities for Micromanager",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rimraf dist",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "redis": "^4.6.8",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.4.5",
+    "typescript": "^5.1.6",
+    "rimraf": "^5.0.1"
+  }
+}

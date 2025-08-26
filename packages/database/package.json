@@ -1,0 +1,28 @@
+{
+  "name": "@micromanager/database",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared database client and schemas for Micromanager",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate dev",
+    "migrate:reset": "prisma migrate reset",
+    "migrate:deploy": "prisma migrate deploy",
+    "studio": "prisma studio",
+    "seed": "tsx prisma/seed.ts",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.4.2",
+    "prisma": "^5.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.4.5",
+    "typescript": "^5.1.6",
+    "tsx": "^4.0.0",
+    "rimraf": "^5.0.1"
+  }
+}
