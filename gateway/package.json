@@ -28,7 +28,8 @@
     "winston": "^3.10.0",
     "zod": "^3.22.2",
     "@micromanager/logger": "1.0.0",
-    "@micromanager/redis": "1.0.0"
+    "@micromanager/redis": "1.0.0",
+    "@micromanager/http-client": "1.0.0"
   },
   "devDependencies": {
     "@types/express": "^4.17.17",
@@ -40,6 +41,7 @@
     "nodemon": "^3.0.1",
     "rimraf": "^5.0.1",
     "vitest": "^0.34.1",
+    "supertest": "^6.3.3",
     "eslint": "^8.45.0",
     "@typescript-eslint/eslint-plugin": "^6.2.1",
     "@typescript-eslint/parser": "^6.2.1"
